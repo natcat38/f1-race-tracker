@@ -3,4 +3,4 @@
 # (same philosophy as CI's `contract` job, which installs only redis).
 pytest==9.2.0
 pytest-cov==7.1.0
-redis==8.1.0
+redis==8.2.0
