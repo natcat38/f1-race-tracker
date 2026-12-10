@@ -57,6 +57,13 @@ def test_render_refuses_to_emit_a_map_with_an_undocumented_directory():
     assert "brand/new" in str(e.value)
 
 
+def test_render_refuses_a_listed_file_with_no_header():
+    # A blank Purpose is a hole in the map, so it fails like an undocumented directory.
+    with pytest.raises(SystemExit) as e:
+        render(["cmd/server/main.go"], lambda rel: "package main\n")
+    assert "cmd/server/main.go" in str(e.value)
+
+
 def test_dirs_table_has_no_entries_for_directories_that_no_longer_exist():
     # The other half of coverage: stale rows describing folders that were
     # deleted are as misleading as missing ones.
