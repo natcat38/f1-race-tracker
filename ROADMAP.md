@@ -9,12 +9,19 @@ Agents: read this file at session start, state the current stage and next unchec
 ## Stages
 
 - [x] 1 · Define — `docs/F1_Race_Tracker_Product_Scope.md`
+  Exit: user has signed off the product scope. Skills: superpowers:brainstorming, grill-with-docs, feature-scope-docs.
 - [x] 2 · Plan — `docs/F1_Race_Tracker_Tech_Scope.md`, `docs/adr/`, `docs/Design_Direction.md`
+  Exit: numbered vertical slices exist and the user approves. Skills: superpowers:writing-plans, to-issues, hallmark (design direction).
 - [x] 3 · Build — all vertical slices
+  Exit: all slices to the cut line done, CI green. Skills: tdd, ponytail.
 - [x] 4 · Verify — run through the docker-compose and Pages demos; the live F1TV lane still needs a real race weekend
+  Exit: no known broken flows. Skills: run, webapp-testing, diagnose.
 - [ ] 5 · Review
+  Exit: findings addressed or explicitly waived. Skills: code-review, simplify, web-design-guidelines.
   - [ ] `/simplify` pass
 - [ ] 6 · Ship — README and Pages demo done
+  Exit: /repo-review comes back clean. Skills: repo-review.
+  - [ ] API docs/Swagger, if applicable
   - [ ] Final pass with `/repo-review`
 
 ## House rules
