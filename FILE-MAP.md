@@ -11,7 +11,7 @@ Directory purposes come from the `DIRS` table in the generator — the one
 place a folder's reason for existing is written down, and a directory with
 no entry fails `--check`. File purposes are read out of each file's own
 header comment or docstring, so they cannot drift from the code: edit the
-header and regenerate. A blank Purpose means the file declares none.
+header and regenerate. A listed file with no header fails the generator.
 
 Regenerate with `python scripts/gen_file_map.py`; CI fails if stale.
 
@@ -26,7 +26,7 @@ Repo root: module definition, container build, compose stack, and the top-level 
 | File | Purpose |
 | --- | --- |
 | `BENCHMARKS.md` | Measured gateway fan-out capacity: how many concurrent viewers one gateway sustains, at what latency, and how the numbers were produced. |
-| `CLAUDE.md` | Repo instructions for coding agents: where the issue tracker, triage vocabulary and domain docs live. |
+| `CLAUDE.md` | Repo instructions for coding agents: where things are and how to land changes. |
 | `CONTEXT.md` | The project glossary: the shared vocabulary every layer, issue and ADR is expected to use. |
 | `Dockerfile` | Multi-stage image for the single Go binary: builds the React SPA, embeds it, and ships the gateway/replay server. |
 | `FILE-MAP.md` | Where every directory and source file lives and why — the layout half of the repo's memory system, generated from the DIRS table and each file's own header comment. |
@@ -333,6 +333,7 @@ GitHub repo configuration that isn't a workflow.
 | File | Purpose |
 | --- | --- |
 | `dependabot.yml` | Dependabot update schedule for the Go, Python and npm dependency sets. |
+| `pull_request_template.md` | Pull request template: what changed, how it was tested, the risk and how to revert. |
 
 ### `.github/workflows`
 
@@ -434,7 +435,7 @@ How-to guides for agents working in this repo: issue tracker, triage labels, dom
 
 | File | Purpose |
 | --- | --- |
-| `domain.md` | How the engineering skills should consume this repo's domain documentation when exploring the codebase. |
+| `domain.md` | How the engineering skills should use this repo's glossary and decision records. |
 | `issue-tracker.md` | Issues and PRDs for this repo live as GitHub issues. |
 | `triage-labels.md` | The skills speak in terms of five canonical triage roles. |
 
@@ -520,4 +521,4 @@ The golden snapshot pinning the wire contract between Go, Python and the fronten
 
 ---
 
-45 directories, 198 files listed, 0 without a declared purpose.
+45 directories, 199 files listed.

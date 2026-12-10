@@ -17,11 +17,10 @@ Two sources feed the map, and only two:
     YAML / ini / requirements, a Markdown file's front matter or leading HTML
     comment). The map
     therefore cannot drift from the code: edit the header, regenerate, done.
-    A file with no header renders a blank Purpose, which makes the gap visible
-    rather than inventing prose for it.
+    A listed file with no header fails the generator, so no row is ever blank.
 
   python scripts/gen_file_map.py            # rewrite FILE-MAP.md
-  python scripts/gen_file_map.py --check    # exit 1 if FILE-MAP.md is stale (CI)
+  python scripts/gen_file_map.py --check    # also exit 1 if FILE-MAP.md is stale (CI)
 """
 import re
 import subprocess
@@ -330,14 +329,14 @@ def render(files, read):
         "place a folder's reason for existing is written down, and a directory with",
         "no entry fails `--check`. File purposes are read out of each file's own",
         "header comment or docstring, so they cannot drift from the code: edit the",
-        "header and regenerate. A blank Purpose means the file declares none.",
+        "header and regenerate. A listed file with no header fails the generator.",
         "",
         "Regenerate with `python scripts/gen_file_map.py`; CI fails if stale.",
         "",
     ]
 
     listed = 0
-    blank = 0
+    blank = []
     for layer, blurb in LAYERS:
         members = sorted(d for d, (lay, _) in DIRS.items() if lay == layer and d in set(directories(files)))
         if not members:
@@ -352,15 +351,21 @@ def render(files, read):
             for rel in rows:
                 desc = describe_file(rel, read(rel))
                 listed += 1
-                blank += not desc
+                if not desc:
+                    blank.append(rel)
                 out.append(f"| `{rel.rsplit('/', 1)[-1]}` | {desc} |")
             out.append("")
+
+    if blank:
+        raise SystemExit(
+            "FILE-MAP: no header comment in: " + ", ".join(blank)
+            + "\nAdd one (a comment, docstring or front matter), then regenerate."
+        )
 
     out += [
         "---",
         "",
-        f"{len(DIRS)} directories, {listed} files listed, "
-        f"{blank} without a declared purpose.",
+        f"{len(DIRS)} directories, {listed} files listed.",
         "",
     ]
     return "\n".join(out)
